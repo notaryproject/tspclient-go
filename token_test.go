@@ -52,6 +52,9 @@ func TestVerify(t *testing.T) {
 	}
 	opts := x509.VerifyOptions{
 		Roots: roots,
+		// Verify at the tokens' genTime, so the test does not start failing
+		// once the root certificate in testdata expires (2029-03-18).
+		CurrentTime: time.Date(2021, 9, 17, 14, 9, 10, 0, time.UTC),
 	}
 	if _, err := timestampToken.Verify(context.Background(), opts); err != nil {
 		t.Fatalf("expected nil error, but got %v", err)
